@@ -8,6 +8,7 @@ from src.data import dataset
 from src.game import results as game_results
 from src.learning import gradient_descent, nn_numpy, perceptron, regularization
 from src.planner import comparison
+from src.vision import cnn_report
 
 STEPS = [
     ("planner comparison", comparison.main),
@@ -17,6 +18,7 @@ STEPS = [
     ("gradient descent", gradient_descent.main),
     ("neural network", nn_numpy.main),
     ("regularization", regularization.main),
+    ("CNN on the test days", cnn_report.main),
 ]
 
 

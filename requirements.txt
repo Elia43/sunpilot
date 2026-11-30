@@ -4,5 +4,7 @@ pandas
 matplotlib
 h5py
 pytest
-# Day 5 only (about 0.5 GB to download): install when the CNN needs it
-# tensorflow
+# metrics of the CNN only (scikit-learn models are not used anywhere)
+scikit-learn
+# the CNN (section H); Keras 3 comes with it. docs/LEARNING_NOTES.md says how it was installed
+tensorflow

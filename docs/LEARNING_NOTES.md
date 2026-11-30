@@ -85,3 +85,14 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *How do you see overfitting?* Without a penalty the training loss falls to 0.05 while the validation loss falls to 0.56 and then climbs to 0.99.
   2. *Why does L1 make weights near zero and L2 not?* L1 pulls with the same force however small the weight is, L2 pulls less and less as the weight shrinks.
   3. *What happens with a too-large lambda?* The weights are pushed so small that the network can't fit even the training images: training accuracy drops to 0.67 (underfitting). Lambda = 0 is the network of section G.
+
+## CNN (section H, 1 Dec 2026)
+- **What it does:** a small Keras network (30,499 parameters) labels the 64x64 sky image. Three blocks of convolution and max pooling find patterns wherever they are in the sky; a softmax turns them into the three class probabilities. Files: src/vision/cnn.py (train: `python -m src.vision.cnn`, log in logs/cnn_train.log), cnn_report.py (metrics and figures). The trained network is models/sky_cnn.keras.
+- **Key equation:** feature map = relu( sum of filter x image patch + bias ), with the same filter sliding over the whole image.
+- **KEY lines in order (cnn.py):** (1) a filter is a 3x3 pattern that slides over the image, (2) pooling keeps the strongest answer of each 2x2 square, (3) deeper layers combine small patterns into bigger ones, (4) dropout switches off random inputs while training, (5) softmax gives the class probabilities, (6) cross-entropy loss with Adam, (7) stop when the validation loss stops improving and keep the best weights. cnn_report.py: (1) precision and recall, (2) macro average, (3) what a feature map shows.
+- **Result:** best epoch 17 of 22: train accuracy 0.839, validation 0.824. On the 20 official test days (14,003 images): accuracy 0.783, precision 0.746, recall 0.775, F1 0.757 (macro), against 0.530 for always saying clear. Recall per class: overcast 0.84, partly cloudy 0.62, clear 0.86. The mistakes are mostly between neighbouring classes.
+- **How TensorFlow got into the environment:** 2.19 was hard-linked from Anaconda's base (no download, almost no disk), with protobuf and its libraries from the local package cache.
+- **Likely questions**
+  1. *Why convolution and not the network of section G?* The same small filter is used everywhere, so it needs far fewer weights and recognizes a cloud wherever it is in the picture.
+  2. *Why is the test score lower than validation?* The test days are different days and half of them were chosen to be cloudy, so the classes are in other proportions (53% clear, not 65%).
+  3. *What do the feature maps show?* Some filters light up around the sun and bright cloud, others follow the dark edge of the camera's circle.
