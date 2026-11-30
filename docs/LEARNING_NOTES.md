@@ -33,3 +33,13 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Is the game zero-sum?* Not strictly: without a deal both sides lose. Minimax assumes a buyer who only wants the seller to earn little, so it gives a guaranteed amount, not a prediction. (Law 318/2023 allows direct sales only to an adjacent property and no trading system runs yet, so the game is future-ready.)
   2. *Why does alpha-beta return the same move?* It skips only positions that the other player would never let the game reach, so they can't change the best move at the root.
   3. *Why does the value fall until depth 6 and then stay at $0.45, and why does the table start at depth 2?* A shallow search uses the midpoint estimate, which is optimistic; the full depth reaches real ends. At depth 1 every move of the root must be looked at once, so nothing can be pruned.
+
+## Data step (Day 2, 30 Nov 2026)
+- **What it does:** loads the SKIPP'D subset, turns the images from BGR to RGB, labels each one with the clear-sky index and splits the trainval days into training (398 days) and validation (99 days). The test set is the official 20 test days. Files: src/data/load.py, labels.py, dataset.py. Run `python -m src.data.dataset`.
+- **Key equation:** k = PV / clear-sky PV, where clear-sky PV is the 95th percentile of output in the same 5 minutes of the day over the surrounding 30 days, from trainval output only. k < 0.40 is overcast, 0.40 to 0.85 partly cloudy, from 0.85 clear.
+- **KEY lines in order:** load.py: (1) the channels are stored as blue, green, red. labels.py: (2) the surrounding 30 days, (3) the same time of day, 95th percentile, (4) k near 1 is full sun, (5) two thresholds give the class. dataset.py: (6) shuffle and split days, not images, (7) every image of a validation day goes to validation.
+- **Class counts:** train 64% clear, 24% partly cloudy, 12% overcast; test 53%, 31%, 16%.
+- **Likely questions**
+  1. *Why split by days?* Images minutes apart are near-duplicates. A random split would put almost the same picture in training and validation, so the validation score would be too good.
+  2. *Why not use the test days' output for the clear-sky reference?* It would leak information from the test set into its own labels.
+  3. *What is wrong with k near sunrise?* The output is tiny there, so the ratio is noisy: blue skies can be labelled overcast (docs/QUESTIONS.md, question 1).

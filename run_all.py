@@ -4,12 +4,14 @@ Each module adds one step to STEPS when it is finished, for example
 ("planner comparison", planner_comparison.main). Every number in the
 report and the slides must come from running this file.
 """
+from src.data import dataset
 from src.game import results as game_results
 from src.planner import comparison
 
 STEPS = [
     ("planner comparison", comparison.main),
     ("alpha-beta node counts", game_results.main),
+    ("data check and label samples", dataset.main),
 ]
 
 
