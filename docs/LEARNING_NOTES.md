@@ -53,3 +53,13 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Why does it reach 100% on the toy set but not here?* The perceptron finds a separating line only if one exists. These sky classes overlap.
   2. *Why the pocket?* On overlapping classes the line never settles. The last line can be poor, so the best one is kept.
   3. *What happens with lr multiplied by 10?* With zero starting weights nothing in the predictions changes: lr only scales w and b together.
+
+## Gradient descent (section F, 30 Nov 2026)
+- **What it does:** trains one sigmoid neuron on the same two features by walking down the log loss. File: src/learning/gradient_descent.py. Run `python -m src.learning.gradient_descent`.
+- **Key equations:** p = sigmoid(w . x + b); loss = -mean(y ln p + (1 - y) ln(1 - p)); gradient = X^T (p - y) / n; w = w - lr x gradient.
+- **KEY lines in order:** (1) the sigmoid squashes a score into a probability, (2) the loss is small when the true answer got a high probability, (3) the error is p - y, (4) the slope is the average of error x input, (5) move against the slope.
+- **Result after 100 steps from loss 0.6931:** lr 0.001: 0.6902 (too small); lr 0.5: 0.6256 (good); lr 50: 2.9039, and it jumps around (too large). Validation accuracy at the good rate: 0.674: it minimises log loss, not the number of errors, so it can score below the perceptron.
+- **Likely questions**
+  1. *Why is the loss 0.6931 at step 0?* With zero weights every probability is 0.5, and -ln 0.5 = 0.6931.
+  2. *Why does a large rate fail?* Each step jumps over the bottom of the valley, so the loss rises.
+  3. *How is this different from the perceptron?* It uses the probability instead of a yes/no answer, so every example gives a gradient, and it changes the weights by the average over all of them.
