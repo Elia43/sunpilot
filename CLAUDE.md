@@ -56,6 +56,7 @@ The professor will ask the student to explain any line and to change code live. 
 - Show evidence, not claims: paste the test output, or the command you ran and what it printed.
 - IMPORTANT: in every graded file, mark the 5 to 10 lines that carry the main idea with a `# KEY:` comment that says, in plain words, what the line does. The student learns these lines first.
 - Short functions, each with a docstring giving the equation or rule it implements and the array shapes.
+- Size budget: keep each new file under about 120 lines and pick the simplest version that meets the brief. If a file grows past that, simplify before adding more.
 - Fix random seeds. Every number in the report must come from run_all.py.
 - Run long jobs (downloads, training) in the background and write their logs to logs/.
 - When reviewing, report only gaps that affect correctness or the brief. Don't add layers, classes or defensive code the project doesn't need.

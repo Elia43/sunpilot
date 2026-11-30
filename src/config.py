@@ -12,13 +12,12 @@ def units(kwh):
 
 
 # ---- prices, USD per kWh -----------------------------------------------------
-LBP_PER_USD = 89_700       # exchange rate used in the ministry's tariffs (L'Orient Today,
-                           # month of publication not recorded; used here with Sept 2026)
-# Generator: LL52,840 per kWh, September 2026 (L'Orient Today). This is the newest
-# month found on 30 Nov 2026. It changes every month.
+LBP_PER_USD = 89_700       # the Energy Ministry's tariff rate (L'Orient Today)
+# Generator: LL52,840 per kWh for September 2026 (L'Orient Today; Daily Beirut).
+# It changes every month.
 P_GEN = 52_840 / LBP_PER_USD
-# EDL: 27 cents per kWh above the first 100 kWh a month, 10 cents below (LBCI;
-# the report's month was not recorded: taken from PLAN.md of November 2026, to be confirmed).
+# EDL: 10 cents for the first 100 kWh a month and 27 cents above, unchanged since
+# November 2022 (L'Orient Today and LBCI, 2026).
 # The planner uses the 27-cent step, which applies once those 100 kWh are used.
 P_EDL = 0.27
 WEAR = 0.05                # assumption: battery wear per kWh discharged (LFP)
