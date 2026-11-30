@@ -16,3 +16,13 @@ The brief requires acknowledging AI-generated material. Each entry: the date, wh
 - Wrote run_all.py's two steps and the three sections of docs/LEARNING_NOTES.md. Fresh Claude subagents reviewed each milestone, and Claude fixed the gaps they found.
 - Not verified by Claude: no generator tariff newer than September 2026 was found, the month of the EDL tariff and of the exchange rate was not recorded, and EDL hours, load profile, battery size and spare kWh are assumptions (marked in src/config.py).
 - What I checked or changed: (fill in)
+
+## 1 Dec 2026: Claude Code, overnight run (data, sections E, F, G, H and I)
+- Milestone 0: committed the CLAUDE.md change made in the chat app and rewrote the price-source comments in src/config.py.
+- Data step: src/data/ (load, labels, split by whole days) and its tests.
+- Perceptron, gradient descent, neural network, regularization (NumPy): src/learning/ and their tests.
+- CNN (Keras): src/vision/, models/sky_cnn.keras, and their tests; TensorFlow was linked from Anaconda's base.
+- Figures and tables in results/, run_all.py, docs/QUESTIONS.md, docs/OVERNIGHT_REPORT.md and the sections of docs/LEARNING_NOTES.md.
+- Fresh Claude subagents reviewed each module; Claude fixed the gaps they found. Two wrong claims of Claude's own were corrected (see the report).
+- Claude chose every hyperparameter. Two choices are left for the student in docs/QUESTIONS.md: the low-sun images and the 0.85 threshold.
+- What I checked or changed: (fill in)
