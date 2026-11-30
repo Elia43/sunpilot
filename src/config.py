@@ -48,3 +48,8 @@ PV_KWP = 5                 # roof size, as in data/pvgis/
 # assumption: the sky label scales the clear-day output (one value inside each label's
 # clear-sky-index band: clear >= 0.85, partly cloudy 0.4 to 0.85, overcast < 0.4)
 SKY_FACTOR = {"clear": 1.0, "partly cloudy": 0.6, "overcast": 0.25}
+
+# ---- bargaining game (section D) ---------------------------------------------
+GAME_ROUNDS = 4                      # each round: one seller turn, one buyer turn
+GAME_PRICES = list(range(10, 55, 5)) # offers allowed, in cents per kWh (below P_GEN)
+GAME_SPARE_KWH = 6                   # assumption: the A* clear-day plan leaves 6.35 kWh unused

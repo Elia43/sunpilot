@@ -22,3 +22,14 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Why is h admissible?* It assumes no solar is wasted and every missing kWh is bought at the best price left. The real cost can only be equal or higher.
   2. *What happens with h = 0?* A* becomes UCS: same cost, more states expanded.
   3. *Why test the goal when a state is taken out and not when it is put in?* When it is put in, a cheaper path to the goal may still be waiting. When it is taken out, nothing in the queue has a smaller f.
+
+## Bargaining game (section D, 30 Nov 2026)
+- **What it does:** SunPilot (MAX) and the neighbour (MIN) take turns over the price of spare noon solar. Each turn a player accepts the other's offer or concedes; with no price left in between, a player may refuse. Every turn there is less energy left to sell. Minimax finds the amount the seller can guarantee; alpha-beta finds the same amount while visiting fewer positions. Files: src/game/bargaining.py (rules), search.py (minimax, alpha-beta), results.py (node table), play.py (you are the buyer: `python -m src.game.play`).
+- **Key equations:** utility = price x energy left; energy left = 6 kWh x (1 - turn / 8); evaluation = midpoint of the two offers x energy left; prune when alpha >= beta.
+- **KEY lines in order**
+  - bargaining.py: (1) even turns are MAX, odd turns MIN, (2) an offer lies strictly between the two standing offers, (3) you can accept only an offer that exists, (4) nobody is forced: refuse when no offer is left, (5) a deal or sunset ends the game, (6) waiting costs energy, (7) MAX wants the utility high, MIN low, (8) the evaluation guesses a deal at the midpoint.
+  - search.py: (1) finished games use the utility, cut-off ones the evaluation, (2) the seller keeps the highest value, the buyer the lowest, (3) the window (alpha, beta) is passed down, (4) MAX raises alpha, MIN lowers beta, (5) prune when alpha >= beta, (6) the root starts with a wide-open window.
+- **Likely questions**
+  1. *Is the game zero-sum?* Not strictly: without a deal both sides lose. Minimax assumes a buyer who only wants the seller to earn little, so it gives a guaranteed amount, not a prediction. (Law 318/2023 allows direct sales only to an adjacent property and no trading system runs yet, so the game is future-ready.)
+  2. *Why does alpha-beta return the same move?* It skips only positions that the other player would never let the game reach, so they can't change the best move at the root.
+  3. *Why does the value fall until depth 6 and then stay at $0.45, and why does the table start at depth 2?* A shallow search uses the midpoint estimate, which is optimistic; the full depth reaches real ends. At depth 1 every move of the root must be looked at once, so nothing can be pruned.
