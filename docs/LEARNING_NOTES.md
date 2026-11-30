@@ -63,3 +63,14 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Why is the loss 0.6931 at step 0?* With zero weights every probability is 0.5, and -ln 0.5 = 0.6931.
   2. *Why does a large rate fail?* Each step jumps over the bottom of the valley, so the loss rises.
   3. *How is this different from the perceptron?* It uses the probability instead of a yes/no answer, so every example gives a gradient, and it changes the weights by the average over all of them.
+
+## Neural network (section G, 1 Dec 2026)
+- **What it does:** a network with one hidden layer of 64 ReLU units, from the image shrunk to 16x16 pixels (768 numbers) to the probabilities of the three sky classes. Trained from scratch in NumPy. Files: src/learning/nn_numpy.py (network), features.py (`shrink`, `sky_inputs`). Run `python -m src.learning.nn_numpy`.
+- **Key equations:** z1 = X W1 + b1; a1 = max(0, z1); probs = softmax(a1 W2 + b2); loss = -mean(ln probability of the true class); output error = probs - true answer.
+- **Why ReLU and softmax:** ReLU is cheap and its slope of 1 keeps gradients from shrinking; softmax turns the scores into probabilities that add up to 1.
+- **KEY lines in order:** (1) hidden layer, (2) output layer with softmax, (3) output error is p - true answer, (4) the error goes back through W2, and units that ReLU switched off get none, (5) gradient = values entering x error leaving, (6) shuffle and use small batches, (7) every weight moves against its gradient.
+- **Result:** gradient check 3.4e-09 (the limit is 1e-5). Train accuracy 0.836, validation 0.811, against 0.647 for always saying clear.
+- **Likely questions**
+  1. *What does backpropagation compute?* How much the loss changes for every weight, from the output backwards, reusing each layer's error for the layer before it.
+  2. *How do you know it is right?* The gradient check: the same numbers come from nudging each weight by a tiny step and measuring the loss.
+  3. *What happens with sigmoid instead of ReLU?* The slope of a sigmoid is at most 0.25, so the hidden layer's gradient shrinks and learning is slower.
