@@ -43,3 +43,13 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Why split by days?* Images minutes apart are near-duplicates. A random split would put almost the same picture in training and validation, so the validation score would be too good.
   2. *Why not use the test days' output for the clear-sky reference?* It would leak information from the test set into its own labels.
   3. *What is wrong with k near sunrise?* The output is tiny there, so the ratio is noisy: blue skies can be labelled overcast (docs/QUESTIONS.md, question 1).
+
+## Perceptron (section E, 30 Nov 2026)
+- **What it does:** decides clear or cloudy from two numbers, the mean brightness and the red-to-blue ratio of the image. It is the simplest model: one line through the plane of the two features. Files: src/learning/features.py, perceptron.py, plots.py. Run `python -m src.learning.perceptron`.
+- **Key equations:** prediction = 1 if w . x + b > 0 else 0; w = w + lr (y - prediction) x; b = b + lr (y - prediction).
+- **KEY lines in order:** features.py: (1) clouds are grey, a clear sky is blue, (2) standardize with training statistics only. perceptron.py: (1) fire above zero, (2) the error is +1, 0 or -1, (3) move toward a missed example, away from a wrongly fired one, (4) visit the examples in a random order, (5) keep the best line seen (the pocket).
+- **Result:** validation accuracy 0.720 after 300 epochs, against 0.647 for always saying clear. The classes overlap, so errors stay high and the line jumps every epoch; the pocket keeps the line with the fewest training errors (4,687 of 15,828). An early version with 20 epochs got only 0.656: too few lines to choose from.
+- **Likely questions**
+  1. *Why does it reach 100% on the toy set but not here?* The perceptron finds a separating line only if one exists. These sky classes overlap.
+  2. *Why the pocket?* On overlapping classes the line never settles. The last line can be poor, so the best one is kept.
+  3. *What happens with lr multiplied by 10?* With zero starting weights nothing in the predictions changes: lr only scales w and b together.
