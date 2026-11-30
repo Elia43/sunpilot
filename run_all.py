@@ -1,0 +1,19 @@
+"""Rebuild every figure and table in results/ from scratch.
+
+Each module adds one step to STEPS when it is finished, for example
+("planner comparison", planner_comparison.main). Every number in the
+report and the slides must come from running this file.
+"""
+
+STEPS = []
+
+
+def main():
+    for name, step in STEPS:
+        print(f"== {name}")
+        step()
+    print("All results rebuilt." if STEPS else "No steps yet.")
+
+
+if __name__ == "__main__":
+    main()

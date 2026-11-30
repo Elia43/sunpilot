@@ -1,0 +1,8 @@
+# Installed into the conda environment "sunpilot" (see CLAUDE.md)
+numpy
+pandas
+matplotlib
+h5py
+pytest
+# Day 5 only (about 0.5 GB to download): install when the CNN needs it
+# tensorflow

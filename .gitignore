@@ -1,0 +1,15 @@
+# Big data stays off git (it comes from Colab, see notebooks/).
+# The small PVGIS Beirut profile in data/pvgis/ is kept, so the planner runs anywhere.
+data/raw/
+data/processed/*
+!data/processed/README.md
+logs/
+
+# Python and notebook clutter
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editor settings
+.vscode/
