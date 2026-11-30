@@ -74,3 +74,14 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *What does backpropagation compute?* How much the loss changes for every weight, from the output backwards, reusing each layer's error for the layer before it.
   2. *How do you know it is right?* The gradient check: the same numbers come from nudging each weight by a tiny step and measuring the loss.
   3. *What happens with sigmoid instead of ReLU?* The slope of a sigmoid is at most 0.25, so the hidden layer's gradient shrinks and learning is slower.
+
+## Regularization (section I, 1 Dec 2026)
+- **What it does:** trains the network of section G on only 300 images, where it overfits, with no penalty, L1, L2 and a too-strong L2. File: src/learning/regularization.py. Run `python -m src.learning.regularization`.
+- **Key equations:** loss = cross-entropy + lambda x sum |w| (L1) or + lambda x sum w^2 (L2). Extra gradient: lambda x sign(w) or 2 x lambda x w. Biases are not punished.
+- **KEY lines in order:** (1) L1 adds absolute values, L2 squares, (2) L1 pulls every weight by the same amount, so small ones end near zero, (3) L2 pulls in proportion, so big ones shrink most, (4) measure training and validation loss after each epoch, (5) the network is unchanged: only the penalty's gradient is added.
+- **Result (600 epochs, train / validation accuracy, validation loss):** none 0.990 / 0.755, 0.988; L1 (0.005) 0.850 / 0.756, 0.568; L2 (0.01) 0.900 / 0.766, 0.557; too strong (L2 0.1) 0.673 / 0.659, 0.769. 98% of L1's first-layer weights are near zero, against 1% without a penalty.
+- **How lambda was chosen:** by the final validation loss over a few values listed in the file. The test days were never used.
+- **Likely questions**
+  1. *How do you see overfitting?* Without a penalty the training loss falls to 0.05 while the validation loss falls to 0.56 and then climbs to 0.99.
+  2. *Why does L1 make weights near zero and L2 not?* L1 pulls with the same force however small the weight is, L2 pulls less and less as the weight shrinks.
+  3. *What happens with a too-large lambda?* The weights are pushed so small that the network can't fit even the training images: training accuracy drops to 0.67 (underfitting). Lambda = 0 is the network of section G.

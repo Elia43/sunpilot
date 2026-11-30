@@ -6,7 +6,7 @@ report and the slides must come from running this file.
 """
 from src.data import dataset
 from src.game import results as game_results
-from src.learning import gradient_descent, nn_numpy, perceptron
+from src.learning import gradient_descent, nn_numpy, perceptron, regularization
 from src.planner import comparison
 
 STEPS = [
@@ -16,6 +16,7 @@ STEPS = [
     ("perceptron", perceptron.main),
     ("gradient descent", gradient_descent.main),
     ("neural network", nn_numpy.main),
+    ("regularization", regularization.main),
 ]
 
 
