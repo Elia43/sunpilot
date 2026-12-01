@@ -20,6 +20,7 @@ The professor will ask the student to explain any line and to change code live. 
 - src/vision/    cnn.py
 - src/planner/   energy model and BFS/DFS/UCS/A* (start from sunpilot_planner_demo.py)
 - src/game/      bargaining game, minimax, alpha-beta
+- src/agent/     the hourly loop (see, forecast, re-plan, act), the test days, the four-strategy table
 - src/config.py  prices, tariffs and system sizes, each with its source and month
 - demo.py        terminal demo: hour-by-hour replay of a test day, then the bargaining game
 - tests/         pytest, one file per module (test_planner.py, test_game.py, test_data.py, test_perceptron.py, ...)

@@ -113,3 +113,19 @@ One section per module, added by /finish-module: what it does in plain words, it
   1. *Why is the CNN only 0.012 above the NumPy network in accuracy?* Clear images decide accuracy and both find about nine in ten of them. The gap shows in overcast recall: 0.81 against 0.63.
   2. *Why are the two-class and three-class accuracies not compared?* The tasks differ: calling partly cloudy "cloudy" is right in one and not enough in the other.
   3. *Did you choose anything from the test scores?* No. The settings were fixed before, and the models were only measured there after training.
+
+## The agent (Day 6, 1 Dec 2026)
+- **What it does:** replays the 20 official test days hour by hour. Every hour the CNN labels that hour's photo, SunPilot assumes this sky for the rest of the day, re-plans with A* from the current hour and battery level, and carries out only this hour's decision. Files: src/agent/agent.py (the loop and the strategies), days.py (photos and real solar of a test day), results.py (the table), demo.py (`python demo.py`, or `--no-game` for the replay alone). Table: results/agent_replay.csv.
+- **Key equations:** forecast[h] = Beirut clear-day profile[h] x SKY_FACTOR[label]; real solar[h] = Beirut clear-day profile[h] x k[h].
+- **Rules of the replay**
+  - Photo: the hour's first one, the one the agent has when it decides. No photo, or a photo below the low-sun cut: keep the last label; before the day's first label, assume clear.
+  - Real k of an hour: the mean k of its images above the cut. **An hour without any takes the k of the nearest hour of that day that has some (the earlier one in a tie).** The same real solar is used for all four strategies.
+  - Carrying out: the plan fixes the appliances and the battery mode. "auto" follows the real surplus or shortfall, a discharge never exceeds the real shortfall, a charge stops when the battery is full.
+  - End of day: a plan that ends below the start level pays the gap at the generator's price, and extra energy earns nothing. The inverter rule keeps its settlement of section C, which would also credit extra energy at EDL's price (it never happens on these days).
+  - Clock hours are used as they are: the California hour h meets the Beirut hour h (the photos' summer time is not corrected).
+- **KEY lines in order:** agent.py: (1) assume this sky for the rest of the day, (2) the plan decides the mode, the inverter adapts the size, (3) look at this hour's photo only, (4) re-plan from where we really are, (5) carry out the first decision only, (6) nobody has the perfect forecast. days.py: (7) the hour's first photo, low sun gets none. results.py: (8) all strategies face the same real solar.
+- **Result, 20 days:** SunPilot $33.88, midnight plan $36.29, perfect forecast $28.81, inverter rule $74.71. SunPilot beats the midnight plan on 6 days, ties on 12 (nearly all clear) and loses on 2. On 20 Sept 2017 it costs $4.98, more than the midnight plan ($4.88) and the inverter rule ($3.82): the assumption "this sky lasts all day" was wrong in both directions that day.
+- **Likely questions**
+  1. *Could it see the future?* No. Hour h uses photo h only, and the forecast comes from the label, never from the real k. Two tests change later photos and later solar and check that the decisions up to that hour stay the same.
+  2. *Why can the midnight plan win on a day?* SunPilot's forecast is only as good as "the current sky lasts". When the sky changes back, it has bought energy it did not need, or not bought what it did.
+  3. *Why does the perfect forecast never lose?* Against SunPilot it can't: SunPilot's real moves are legal A* moves that end at or above the start level, and the perfect plan is A*'s optimum over those. Against the midnight plan it is tested on all 20 days, not proven: that plan can end short, and its missing energy is billed without the generator's hourly limit.
