@@ -30,12 +30,11 @@ def test_real_k_is_the_hours_mean_above_the_cut_or_the_nearest_measured_hour():
     assert k[7] == k[0] == 0.5 and k[16] == pytest.approx(0.3)
 
 
-def test_clearest_day_and_most_changing_day():
+def test_clearest_day_is_the_one_with_the_highest_mean_k():
     flat = make_day(lambda h: 0.9, lambda h: CLEAR)
     mixed = make_day(lambda h: 0.9 if h % 2 else 0.1, lambda h: CLEAR)
     dull = make_day(lambda h: 0.2, lambda h: OVERCAST)
     assert days.clearest([mixed, dull, flat]) is flat
-    assert days.most_changing([flat, dull, mixed]) is mixed
 
 
 def test_the_total_row_adds_the_days_and_leaves_the_mean_k_empty():

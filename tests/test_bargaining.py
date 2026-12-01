@@ -117,11 +117,20 @@ def test_the_person_is_the_buyer_and_odd_input_is_refused():
 
 # ---- worked by hand ----------------------------------------------------------
 def test_evaluation_by_hand():
-    """Midpoint of 40 and 20 = 30 cents, with 6 x (1 - 2/8) = 4.5 kWh left."""
-    assert game.evaluate(game.State(2, 40, 20, False)) == pytest.approx(0.30 * 4.5)
+    """Midpoint of 40 and 20 = 30 cents, with 4.7 x (1 - 2/8) = 3.525 kWh left."""
+    assert game.evaluate(game.State(2, 40, 20, False)) == pytest.approx(0.30 * 3.525)
 
 
 def test_buyer_saving_by_hand():
-    """At 20 cents the buyer saves the generator price minus 20 cents on 5.25 kWh."""
+    """At 20 cents the buyer saves the generator price minus 20 cents on 4.7 x 7/8 = 4.1125 kWh."""
     saving = game.buyer_saving(game.State(1, 20, None, True))
-    assert saving == pytest.approx((52840 / 89700 - 0.20) * 5.25)
+    assert saving == pytest.approx((52840 / 89700 - 0.20) * 4.1125)
+
+
+def test_the_spare_energy_is_what_the_a_star_clear_day_plan_wastes():
+    from src.planner.comparison import DAYS
+    from src.planner.energy import pv_forecast
+    from src.planner.rule import replay
+    from src.planner.search import astar
+    pv = pv_forecast(DAYS["clear"])
+    assert c.GAME_SPARE_KWH == pytest.approx(replay(astar(pv).plan, pv)[0]["wasted"])

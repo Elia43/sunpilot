@@ -49,8 +49,3 @@ def mean_k(day):
 def clearest(test_days):
     """The day with the highest mean k."""
     return max(test_days, key=mean_k)
-
-
-def most_changing(test_days):
-    """The day whose hourly k varies most (largest standard deviation over the hours with sun)."""
-    return max(test_days, key=lambda day: np.std(np.array(day.k)[SUN_HOURS]))

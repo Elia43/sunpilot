@@ -34,3 +34,7 @@ The brief requires acknowledging AI-generated material. Each entry: the date, wh
 - Chose the replay's rules (the hour's photo, the real solar at low sun, how a decision is carried out, which day "changes most"): docs/RUN_DEC1_REPORT.md lists them.
 - Wrote docs/RUN_DEC1_REPORT.md, the answers in docs/QUESTIONS.md and the new parts of docs/LEARNING_NOTES.md. A fresh Claude subagent reviewed each milestone; Claude fixed the gaps it found.
 - What I checked or changed: (fill in)
+
+## 1 Dec 2026: Claude Code, spare energy, demo day and the two lost days
+- At the student's request: set GAME_SPARE_KWH to 4.7, changed the demo's days and added --day, and traced 2017-09-20 and 2019-08-10 for docs/LEARNING_NOTES.md. Updated the tests; ideas went to docs/LATER.md. Labels, models and their settings are frozen.
+- What I checked or changed: (fill in)

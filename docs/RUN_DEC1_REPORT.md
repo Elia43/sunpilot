@@ -72,3 +72,9 @@ The labels changed, including the test labels, so this is not a pure model compa
 3. The KEY lines of src/agent/agent.py, and why SunPilot lost on 2017-09-20.
 4. GAME_SPARE_KWH: 6 or 4.7.
 5. Your lines in docs/AI_USAGE.md.
+
+## Update, later on 1 Dec
+
+- GAME_SPARE_KWH is now 4.7. The node counts and moves in results/alphabeta_nodes.csv are unchanged; the values scale by 4.7 / 6.
+- demo.py now shows the clearest day and 2019-10-19 (picked to illustrate), or any test day with `--day`. `most_changing` is gone.
+- 2017-09-20 and 2019-08-10 are traced in docs/LEARNING_NOTES.md. The trace corrects this report: on 2017-09-20 the CNN's label was also not overcast at 18:00 (partly cloudy).

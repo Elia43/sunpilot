@@ -1,4 +1,6 @@
 """The terminal demo: the printed hour and which days it replays."""
+import pytest
+
 import demo
 from agent_helpers import CLEAR, OVERCAST, make_day, read
 
@@ -16,24 +18,45 @@ def test_hour_line_marks_a_label_that_comes_from_an_earlier_photo():
     assert "no photo" in demo.hour_line(row)
 
 
-def test_demo_replays_the_clearest_then_the_most_changing_day_without_the_game(monkeypatch, capsys):
-    flat = make_day(lambda h: 0.9, lambda h: CLEAR)._replace(date="2001-01-01")
-    mixed = make_day(lambda h: 0.9 if h % 2 else 0.1, lambda h: CLEAR)._replace(date="2002-02-02")
-    monkeypatch.setattr(demo, "load_days", lambda: [mixed, flat])
+@pytest.fixture
+def three_days(monkeypatch):
+    """The CNN and the test days replaced: one dull, one 2019-10-19 and one clearest day."""
+    dull = make_day(lambda h: 0.2, lambda h: OVERCAST)._replace(date="2001-01-01")
+    mixed = make_day(lambda h: 0.5, lambda h: CLEAR)._replace(date="2019-10-19")
+    clear = make_day(lambda h: 0.9, lambda h: CLEAR)._replace(date="2002-02-02")
+    monkeypatch.setattr(demo, "load_days", lambda: [dull, mixed, clear])
     monkeypatch.setattr(demo, "cnn_reader", lambda: read)
-    monkeypatch.setattr(demo, "play", lambda: (_ for _ in ()).throw(AssertionError("game played")))
-    demo.main(["--no-game"])
-    out = capsys.readouterr().out
-    assert out.index("2001-01-01") < out.index("2002-02-02")
-    assert out.count(":00 ") == 48
 
 
-def test_demo_plays_the_game_after_the_replay(monkeypatch):
+def run(monkeypatch, args):
+    """The order in which demo.main(args) replays the days and plays the game."""
     calls = []
-    day = make_day(lambda h: 0.9, lambda h: CLEAR)
-    monkeypatch.setattr(demo, "load_days", lambda: [day])
-    monkeypatch.setattr(demo, "cnn_reader", lambda: read)
-    monkeypatch.setattr(demo, "replay_day", lambda title, day, read_sky: calls.append("replay"))
+    monkeypatch.setattr(demo, "replay_day", lambda title, day, read_sky: calls.append(day.date))
     monkeypatch.setattr(demo, "play", lambda: calls.append("game"))
-    demo.main([])
-    assert calls == ["replay", "replay", "game"]
+    demo.main(args)
+    return calls
+
+
+def test_default_is_the_clearest_day_then_2019_10_19_then_the_game(three_days, monkeypatch):
+    assert run(monkeypatch, []) == ["2002-02-02", "2019-10-19", "game"]
+
+
+def test_no_game_stops_after_the_replays(three_days, monkeypatch):
+    assert run(monkeypatch, ["--no-game"]) == ["2002-02-02", "2019-10-19"]
+
+
+def test_day_option_replays_that_day_only(three_days, monkeypatch):
+    assert run(monkeypatch, ["--day", "2001-01-01", "--no-game"]) == ["2001-01-01"]
+    assert run(monkeypatch, ["--day", "2001-01-01"]) == ["2001-01-01", "game"]
+
+
+def test_a_day_that_is_not_a_test_day_is_refused_with_the_list(three_days, capsys):
+    with pytest.raises(SystemExit):
+        demo.main(["--day", "1999-01-01"])
+    assert "2019-10-19" in capsys.readouterr().err
+
+
+def test_replay_prints_every_hour(three_days, capsys):
+    demo.main(["--day", "2019-10-19", "--no-game"])
+    out = capsys.readouterr().out
+    assert "2019-10-19" in out and out.count(":00 ") == 24

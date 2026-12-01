@@ -52,6 +52,6 @@ SKY_FACTOR = {"clear": 0.93, "partly cloudy": 0.63, "overcast": 0.24}
 # ---- bargaining game (section D) ---------------------------------------------
 GAME_ROUNDS = 4                      # each round: one seller turn, one buyer turn
 GAME_PRICES = list(range(10, 55, 5)) # offers allowed, in cents per kWh (below P_GEN)
-# assumption, not updated: the A* clear-day plan left 6.35 kWh unused when SKY_FACTOR["clear"]
-# was 1.0; with 0.93 it leaves 4.70 kWh (wasted_kwh in results/planner_comparison.csv)
-GAME_SPARE_KWH = 6
+# The solar that the A* clear-day plan can neither use nor store (wasted_kwh of the clear
+# day's A* row in results/planner_comparison.csv).
+GAME_SPARE_KWH = 4.7
