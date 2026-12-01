@@ -80,7 +80,7 @@ def test_saved_metrics_have_the_four_numbers_of_the_brief():
     saved = json.loads(report.METRICS.read_text())
     for key in ("accuracy", "precision", "recall", "f1"):
         assert 0 < saved[key] < 1
-    assert saved["test_images"] == 14003 and saved["test_days"] == 20
+    assert saved["test_images"] == 12004 and saved["test_days"] == 20
     assert saved["accuracy"] > saved["always_clear_accuracy"]
 
 

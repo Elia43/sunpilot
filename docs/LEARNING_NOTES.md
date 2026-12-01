@@ -53,7 +53,7 @@ One section per module, added by /finish-module: what it does in plain words, it
 - **What it does:** decides clear or cloudy from two numbers, the mean brightness and the red-to-blue ratio of the image. It is the simplest model: one line through the plane of the two features. Files: src/learning/features.py, perceptron.py, plots.py. Run `python -m src.learning.perceptron`.
 - **Key equations:** prediction = 1 if w . x + b > 0 else 0; w = w + lr (y - prediction) x; b = b + lr (y - prediction).
 - **KEY lines in order:** features.py: (1) clouds are grey, a clear sky is blue, (2) standardize with training statistics only. perceptron.py: (1) fire above zero, (2) the error is +1, 0 or -1, (3) move toward a missed example, away from a wrongly fired one, (4) visit the examples in a random order, (5) keep the best line seen (the pocket).
-- **Result:** validation accuracy 0.720 after 300 epochs, against 0.647 for always saying clear. The classes overlap, so errors stay high and the line jumps every epoch; the pocket keeps the line with the fewest training errors (4,687 of 15,828). An early version with 20 epochs got only 0.656: too few lines to choose from.
+- **Result (labels of 1 Dec):** 300 epochs, accuracy 0.826 train, 0.833 validation, 0.758 test, against 0.790 (validation) and 0.665 (test) for always saying clear. The classes overlap, so errors stay high and the line jumps every epoch; the pocket keeps the line with the fewest training errors (2,297 of 13,238).
 - **Likely questions**
   1. *Why does it reach 100% on the toy set but not here?* The perceptron finds a separating line only if one exists. These sky classes overlap.
   2. *Why the pocket?* On overlapping classes the line never settles. The last line can be poor, so the best one is kept.
@@ -63,7 +63,7 @@ One section per module, added by /finish-module: what it does in plain words, it
 - **What it does:** trains one sigmoid neuron on the same two features by walking down the log loss. File: src/learning/gradient_descent.py. Run `python -m src.learning.gradient_descent`.
 - **Key equations:** p = sigmoid(w . x + b); loss = -mean(y ln p + (1 - y) ln(1 - p)); gradient = X^T (p - y) / n; w = w - lr x gradient.
 - **KEY lines in order:** (1) the sigmoid squashes a score into a probability, (2) the loss is small when the true answer got a high probability, (3) the error is p - y, (4) the slope is the average of error x input, (5) move against the slope.
-- **Result after 100 steps from loss 0.6931:** lr 0.001: 0.6902 (too small); lr 0.5: 0.6256 (good); lr 50: 2.9039, and it jumps around (too large). Validation accuracy at the good rate: 0.674: it minimises log loss, not the number of errors, so it can score below the perceptron.
+- **Result after 100 steps from loss 0.6931 (labels of 1 Dec):** lr 0.001: 0.6826 (too small); lr 0.5: 0.3994 (good); lr 50: 3.2066, it rose in 60 of the 100 steps (too large). Accuracy at the good rate: 0.816 train, 0.797 validation, 0.703 test: it minimises log loss, not the number of errors, so it can score below the perceptron.
 - **Likely questions**
   1. *Why is the loss 0.6931 at step 0?* With zero weights every probability is 0.5, and -ln 0.5 = 0.6931.
   2. *Why does a large rate fail?* Each step jumps over the bottom of the valley, so the loss rises.
@@ -74,7 +74,7 @@ One section per module, added by /finish-module: what it does in plain words, it
 - **Key equations:** z1 = X W1 + b1; a1 = max(0, z1); probs = softmax(a1 W2 + b2); loss = -mean(ln probability of the true class); output error = probs - true answer.
 - **Why ReLU and softmax:** ReLU is cheap and its slope of 1 keeps gradients from shrinking; softmax turns the scores into probabilities that add up to 1.
 - **KEY lines in order:** (1) hidden layer, (2) output layer with softmax, (3) output error is p - true answer, (4) the error goes back through W2, and units that ReLU switched off get none, (5) gradient = values entering x error leaving, (6) shuffle and use small batches, (7) every weight moves against its gradient.
-- **Result:** gradient check 3.4e-09 (the limit is 1e-5). Train accuracy 0.836, validation 0.811, against 0.647 for always saying clear.
+- **Result (labels of 1 Dec):** gradient check 2.0e-09 (the limit is 1e-5). Accuracy 0.902 train, 0.877 validation, 0.798 test, against 0.790 (validation) and 0.665 (test) for always saying clear. Test macro F1 0.686.
 - **Likely questions**
   1. *What does backpropagation compute?* How much the loss changes for every weight, from the output backwards, reusing each layer's error for the layer before it.
   2. *How do you know it is right?* The gradient check: the same numbers come from nudging each weight by a tiny step and measuring the loss.
@@ -84,20 +84,32 @@ One section per module, added by /finish-module: what it does in plain words, it
 - **What it does:** trains the network of section G on only 300 images, where it overfits, with no penalty, L1, L2 and a too-strong L2. File: src/learning/regularization.py. Run `python -m src.learning.regularization`.
 - **Key equations:** loss = cross-entropy + lambda x sum |w| (L1) or + lambda x sum w^2 (L2). Extra gradient: lambda x sign(w) or 2 x lambda x w. Biases are not punished.
 - **KEY lines in order:** (1) L1 adds absolute values, L2 squares, (2) L1 pulls every weight by the same amount, so small ones end near zero, (3) L2 pulls in proportion, so big ones shrink most, (4) measure training and validation loss after each epoch, (5) the network is unchanged: only the penalty's gradient is added.
-- **Result (600 epochs, train / validation accuracy, validation loss):** none 0.990 / 0.755, 0.988; L1 (0.005) 0.850 / 0.756, 0.568; L2 (0.01) 0.900 / 0.766, 0.557; too strong (L2 0.1) 0.673 / 0.659, 0.769. 98% of L1's first-layer weights are near zero, against 1% without a penalty.
-- **How lambda was chosen:** by the final validation loss over a few values listed in the file. The test days were never used.
+- **Result (labels of 1 Dec; 600 epochs, train / validation accuracy, validation loss):** none 1.000 / 0.833, 0.646; L1 (0.005) 0.887 / 0.841, 0.391; L2 (0.01) 0.907 / 0.852, 0.363; too strong (L2 0.1) 0.810 / 0.790, 0.517. 99% of L1's first-layer weights are near zero, against 1% without a penalty.
+- **How lambda was chosen:** by the final validation loss over a few values listed in the file, with the labels of 30 Nov. The same values were kept for the labels of 1 Dec, by decision. The test days were never used.
 - **Likely questions**
-  1. *How do you see overfitting?* Without a penalty the training loss falls to 0.05 while the validation loss falls to 0.56 and then climbs to 0.99.
+  1. *How do you see overfitting?* Without a penalty the training loss falls to 0.02 while the validation loss falls to 0.36 (epoch 56) and then climbs to 0.65.
   2. *Why does L1 make weights near zero and L2 not?* L1 pulls with the same force however small the weight is, L2 pulls less and less as the weight shrinks.
-  3. *What happens with a too-large lambda?* The weights are pushed so small that the network can't fit even the training images: training accuracy drops to 0.67 (underfitting). Lambda = 0 is the network of section G.
+  3. *What happens with a too-large lambda?* The weights are pushed so small that the network can't fit even the training images: training accuracy drops to 0.81 (underfitting; always saying clear gives about 0.80). Lambda = 0 is the network of section G.
 
 ## CNN (section H, 1 Dec 2026)
 - **What it does:** a small Keras network (30,499 parameters) labels the 64x64 sky image. Three blocks of convolution and max pooling find patterns wherever they are in the sky; a softmax turns them into the three class probabilities. Files: src/vision/cnn.py (train: `python -m src.vision.cnn`, log in logs/cnn_train.log), cnn_report.py (metrics and figures). The trained network is models/sky_cnn.keras.
 - **Key equation:** feature map = relu( sum of filter x image patch + bias ), with the same filter sliding over the whole image.
 - **KEY lines in order (cnn.py):** (1) a filter is a 3x3 pattern that slides over the image, (2) pooling keeps the strongest answer of each 2x2 square, (3) deeper layers combine small patterns into bigger ones, (4) dropout switches off random inputs while training, (5) softmax gives the class probabilities, (6) cross-entropy loss with Adam, (7) stop when the validation loss stops improving and keep the best weights. cnn_report.py: (1) precision and recall, (2) macro average, (3) what a feature map shows.
-- **Result:** best epoch 17 of 22: train accuracy 0.839, validation 0.824. On the 20 official test days (14,003 images): accuracy 0.783, precision 0.746, recall 0.775, F1 0.757 (macro), against 0.530 for always saying clear. Recall per class: overcast 0.84, partly cloudy 0.62, clear 0.86. The mistakes are mostly between neighbouring classes.
+- **Result (labels of 1 Dec):** best epoch 14 of 19: train accuracy 0.902 (0.907 measured again with dropout off), validation 0.885. On the 20 official test days (12,004 images): accuracy 0.810, precision 0.710, recall 0.746, F1 0.723 (macro), against 0.665 for always saying clear. Recall per class: overcast 0.81, partly cloudy 0.53, clear 0.90.
+- **Against the labels of 30 Nov:** accuracy was 0.783 and macro F1 0.757 on 14,003 test images. Accuracy went up, but the always-clear share went from 0.530 to 0.665, and macro F1 went down. The test labels changed too, so this is not a pure model comparison.
 - **How TensorFlow got into the environment:** 2.19 was hard-linked from Anaconda's base (no download, almost no disk), with protobuf and its libraries from the local package cache.
 - **Likely questions**
   1. *Why convolution and not the network of section G?* The same small filter is used everywhere, so it needs far fewer weights and recognizes a cloud wherever it is in the picture.
-  2. *Why is the test score lower than validation?* The test days are different days and half of them were chosen to be cloudy, so the classes are in other proportions (53% clear, not 65%).
+  2. *Why is the test score lower than validation?* The test days are different days and half of them were chosen to be cloudy, so the classes are in other proportions (67% clear, not 80%).
   3. *What do the feature maps show?* Some filters light up around the sun and bright cloud, others follow the dark edge of the camera's circle.
+
+## All models on the test days (1 Dec 2026)
+- **What it does:** src/learning/model_comparison.py trains the NumPy models again with their own settings and seeds, loads the saved CNN, and measures all of them on the train, validation and official test days. It writes results/model_comparison.csv.
+- **Key equation:** macro F1 = (F1 overcast + F1 partly cloudy + F1 clear) / 3, with F1 = 2 x precision x recall / (precision + recall).
+- **KEY lines in order:** (1) accuracy counts images, macro F1 counts every class the same, (2) always saying clear has the same accuracy on both tasks.
+- **Why macro F1 matters more than accuracy:** the low-sun cut and the 0.80 threshold raised the share of clear test images from 53% to 67%. A model that has learned nothing scores 0.665 accuracy, but only 0.266 macro F1, because it finds no overcast and no partly cloudy image. Overcast hours are the ones that matter to the planner.
+- **Result (test):** perceptron 0.758 and sigmoid neuron 0.703 (clear vs. cloudy); NumPy network accuracy 0.798, macro F1 0.686; CNN accuracy 0.810, macro F1 0.723; always clear 0.665 and 0.266.
+- **Likely questions**
+  1. *Why is the CNN only 0.012 above the NumPy network in accuracy?* Clear images decide accuracy and both find about nine in ten of them. The gap shows in overcast recall: 0.81 against 0.63.
+  2. *Why are the two-class and three-class accuracies not compared?* The tasks differ: calling partly cloudy "cloudy" is right in one and not enough in the other.
+  3. *Did you choose anything from the test scores?* No. The settings were fixed before, and the models were only measured there after training.

@@ -1,0 +1,6 @@
+model,task,train_accuracy,val_accuracy,test_accuracy,test_macro_f1,recall_overcast,recall_partly_cloudy,recall_clear
+perceptron,clear vs. cloudy,0.8265,0.8326,0.7582,,,,
+sigmoid neuron,clear vs. cloudy,0.816,0.7971,0.7032,,,,
+NumPy network,three classes,0.9018,0.8774,0.798,0.6864,0.6349,0.4862,0.9281
+CNN,three classes,0.9068,0.8848,0.8105,0.7226,0.8084,0.5254,0.9028
+always clear,both tasks,0.7975,0.7899,0.665,0.2663,0.0,0.0,1.0

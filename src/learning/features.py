@@ -29,20 +29,22 @@ def shrink(images):
     return (blocks / 255).reshape(n, -1)
 
 
-def sky_inputs():
-    """Small images, centred on the training mean. Returns X_train, y_train, X_val, y_val."""
+def sky_inputs(parts=("train", "val")):
+    """Small images, centred on the training mean. Returns X, y of each part: X (n, 768), y (n,)."""
     data = load_dataset()
-    X_train, X_val = shrink(data["train"].images), shrink(data["val"].images)
-    mean = X_train.mean(axis=0)
-    return X_train - mean, data["train"].labels, X_val - mean, data["val"].labels
+    mean = shrink(data["train"].images).mean(axis=0)
+    return [array for name in parts for array in (shrink(data[name].images) - mean, data[name].labels)]
 
 
-def clear_vs_cloudy():
-    """Standardized features and labels. Returns X_train, y_train, X_val, y_val.
+def clear_vs_cloudy(parts=("train", "val")):
+    """Standardized features and labels. Returns X, y of each part: X (n, 2), y (n,).
 
-    y = 1 clear, 0 cloudy (partly cloudy and overcast together). X is (n, 2), y is (n,).
+    y = 1 clear, 0 cloudy (partly cloudy and overcast together).
     """
     data = load_dataset()
-    X_train, X_val = (sky_features(data[name].images) for name in ("train", "val"))
-    X_train, X_val = standardize(X_train, X_val)
-    return X_train, (data["train"].labels == 2).astype(int), X_val, (data["val"].labels == 2).astype(int)
+    features = {name: sky_features(data[name].images) for name in {"train", *parts}}
+    out = []
+    for name in parts:
+        _, X = standardize(features["train"], features[name])
+        out += [X, (data[name].labels == 2).astype(int)]
+    return out

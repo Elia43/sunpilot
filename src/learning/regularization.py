@@ -15,7 +15,8 @@ from src.learning.features import sky_inputs
 
 SUBSET, EPOCHS, LEARNING_RATE, SEED = 300, 600, 0.1, 0
 # (name, penalty, lambda). L1 was tried at 0.001, 0.002, 0.003, 0.005 and 0.01, L2 at 0.005, 0.01
-# and 0.02; the lowest final validation loss was kept. The too-strong value shows underfitting.
+# and 0.02; the lowest final validation loss was kept (with the labels of 30 Nov; unchanged since).
+# The too-strong value shows underfitting.
 METHODS = [("none", "none", 0.0), ("L1", "L1", 0.005), ("L2", "L2", 0.01), ("too strong", "L2", 0.1)]
 
 
