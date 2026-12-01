@@ -49,4 +49,4 @@ All numbers are in results/planner_comparison.csv (written by run_all.py).
 - The whole day's sky is known in this comparison. In the agent loop (Day 6) only the current sky is known, and it re-plans every hour.
 - EDL is priced at its upper step (27 cents). The first 100 kWh a month cost 10 cents.
 - The generator's fixed monthly fee is left out: no plan can change it.
-- The clear day is the 95th percentile of each hour over 150 November days (PVGIS), so it is a nearly perfect day, not a typical one.
+- The clear day is the 95th percentile of each hour over 150 November days (PVGIS), scaled by 0.93, the mean clear-sky index of the images labelled clear.

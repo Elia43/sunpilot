@@ -35,14 +35,19 @@ One section per module, added by /finish-module: what it does in plain words, it
   3. *Why does the value fall until depth 6 and then stay at $0.45, and why does the table start at depth 2?* A shallow search uses the midpoint estimate, which is optimistic; the full depth reaches real ends. At depth 1 every move of the root must be looked at once, so nothing can be pruned.
 
 ## Data step (Day 2, 30 Nov 2026)
-- **What it does:** loads the SKIPP'D subset, turns the images from BGR to RGB, labels each one with the clear-sky index and splits the trainval days into training (398 days) and validation (99 days). The test set is the official 20 test days. Files: src/data/load.py, labels.py, dataset.py. Run `python -m src.data.dataset`.
-- **Key equation:** k = PV / clear-sky PV, where clear-sky PV is the 95th percentile of output in the same 5 minutes of the day over the surrounding 30 days, from trainval output only. k < 0.40 is overcast, 0.40 to 0.85 partly cloudy, from 0.85 clear.
-- **KEY lines in order:** load.py: (1) the channels are stored as blue, green, red. labels.py: (2) the surrounding 30 days, (3) the same time of day, 95th percentile, (4) k near 1 is full sun, (5) two thresholds give the class. dataset.py: (6) shuffle and split days, not images, (7) every image of a validation day goes to validation.
-- **Class counts:** train 64% clear, 24% partly cloudy, 12% overcast; test 53%, 31%, 16%.
+- **What it does:** loads the SKIPP'D subset, turns the images from BGR to RGB, labels each one with the clear-sky index and splits the trainval days into training (398 days) and validation (99 days). The test set is the official 20 test days. Files: src/data/load.py, labels.py, dataset.py, figures.py (the two pictures). Run `python -m src.data.dataset`.
+- **Key equation:** k = PV / clear-sky PV, where clear-sky PV is the 95th percentile of output in the same 5 minutes of the day over the surrounding 30 days, from trainval output only. k < 0.40 is overcast, 0.40 to 0.80 partly cloudy, from 0.80 clear.
+- **KEY lines in order:** load.py: (1) the channels are stored as blue, green, red. labels.py: (2) the surrounding 30 days, (3) the same time of day, 95th percentile, (4) k near 1 is full sun, (5) two thresholds give the class. dataset.py: (6) shuffle and split days, not images, (7) every image of a validation day goes to validation, (8) low-sun images are dropped.
+- **Two decisions, 1 Dec 2026** (Claude recommended, the student accepted; docs/QUESTIONS.md), made from the training data and the sample images and before retraining:
+  - Images with a clear-sky PV below 5 kW are dropped from all three parts: 2,590 of 15,828 train, 609 of 3,822 validation, 1,999 of 14,003 test.
+  - Clear starts at k = 0.80 instead of 0.85: an ordinary clear sky scores 0.85 to 0.95 against a 95th percentile.
+- **Class counts after both:** train 13,238 images: 80% clear, 13% partly cloudy, 7% overcast; validation 3,213: 79%, 13%, 8%; test 12,004: 67%, 21%, 12%.
+- **Mean k of each class (training):** overcast 0.24, partly cloudy 0.63, clear 0.93. These are SKY_FACTOR in src/config.py, so the planner's forecast matches the labels.
 - **Likely questions**
   1. *Why split by days?* Images minutes apart are near-duplicates. A random split would put almost the same picture in training and validation, so the validation score would be too good.
   2. *Why not use the test days' output for the clear-sky reference?* It would leak information from the test set into its own labels.
-  3. *What is wrong with k near sunrise?* The output is tiny there, so the ratio is noisy: blue skies can be labelled overcast (docs/QUESTIONS.md, question 1).
+  3. *Why drop images below 5 kW of clear-sky PV?* Near sunrise and sunset both numbers of the ratio are tiny, so k is noisy: blue skies were labelled overcast. The rule looks only at the clear-sky PV, so it never uses a model's score.
+  4. *Why is clear k >= 0.80 and not 1?* The reference is the best 5% of the surrounding days, so an ordinary clear sky gives about 0.93. The peak of the histogram (results/k_histogram.png) ends near 0.80. At low sun some blue skies still fall below it (k = 0.61 at 18:06 in the samples), so the labels are better, not perfect.
 
 ## Perceptron (section E, 30 Nov 2026)
 - **What it does:** decides clear or cloudy from two numbers, the mean brightness and the red-to-blue ratio of the image. It is the simplest model: one line through the plane of the two features. Files: src/learning/features.py, perceptron.py, plots.py. Run `python -m src.learning.perceptron`.

@@ -47,7 +47,7 @@ The professor will ask the student to explain any line and to change code live. 
   - trainval_all_pv, trainval_all_times: the full minute-by-minute trainval series (349,372 values), for the clear-sky index.
   - test_images, test_pv, test_times: the official test split, 14,003 images over 20 days (10 sunny, 10 cloudy; tell them apart by their daily mean clear-sky index).
 - The images are stored in BGR order (checked on 30 Nov: clear skies look orange as stored and blue after swapping channels). Convert to RGB when loading, with images[..., ::-1]: the red-to-blue ratio feature and every figure depend on it.
-- Label with the clear-sky index k = PV / clear-sky PV, where clear-sky PV is the 95th percentile of output at the same time of day over the surrounding 30 days, computed from trainval_all_pv only (also for the test days). Start with k >= 0.85 clear, 0.4 to 0.85 partly cloudy, below 0.4 overcast. Save sample images per class so the student can check them by eye.
+- Label with the clear-sky index k = PV / clear-sky PV, where clear-sky PV is the 95th percentile of output at the same time of day over the surrounding 30 days, computed from trainval_all_pv only (also for the test days). Labels: k >= 0.80 clear, 0.40 to 0.80 partly cloudy, below 0.40 overcast. Images whose clear-sky PV is below 5 kW (low sun) are dropped from train, validation and test. Both decided on 1 Dec, see docs/QUESTIONS.md. Save sample images per class so the student can check them by eye.
 - The official test split is the test set. Take validation from trainval by whole days, never by random image: images minutes apart are near-duplicates and would leak.
 
 ## How to work

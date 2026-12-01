@@ -103,7 +103,7 @@ def test_standardize_uses_only_training_statistics():
 
 
 def test_real_features_and_labels_match_the_dataset():
-    """Recompute everything from load_dataset(): features, training statistics and y = (k >= 0.85)."""
+    """Recompute everything from load_dataset(): features, training statistics and y = (k >= 0.80)."""
     from src.data import dataset, load
     from src.learning.features import clear_vs_cloudy
     if not load.FILE.exists():
@@ -117,5 +117,5 @@ def test_real_features_and_labels_match_the_dataset():
     mean, std = raw["train"].mean(0), raw["train"].std(0)
     assert X_train == pytest.approx((raw["train"] - mean) / std, abs=1e-9)
     assert X_val == pytest.approx((raw["val"] - mean) / std, abs=1e-9)
-    assert (y_train == (data["train"].k >= 0.85)).all()
-    assert (y_val == (data["val"].k >= 0.85)).all()
+    assert (y_train == (data["train"].k >= 0.80)).all()
+    assert (y_val == (data["val"].k >= 0.80)).all()

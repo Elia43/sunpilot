@@ -50,7 +50,7 @@ Your project folder is ready on your laptop: C:\Users\Eliak\Desktop\sunpilot. It
 - Game: alternating offers over the price of spare noon solar, with a fixed number of rounds before sunset. MAX is the seller, MIN is the buyer. Minimax and alpha-beta with node counts, plus an evaluation function for positions where the search stops early (the brief names all of these). Playable in the terminal, with the professor as the buyer.
 - `/goal pytest tests/test_game.py -q passes (alpha-beta returns the same value and move as minimax at every depth tested) and results/alphabeta_nodes.csv shows fewer nodes with pruning at every depth (show both), or stop after 15 turns`
 - Data (needs data/processed/skippd_subset.npz from the Colab notebook):
-  `/goal src/data/ loads data/processed/skippd_subset.npz, labels every image from the clear-sky index (k >= 0.85 clear, 0.4 to 0.85 partly cloudy, below 0.4 overcast), splits train and validation by whole days, a printed check shows that no day is in both, the class counts are printed, results/label_samples.png exists, and pytest tests/test_data.py -q passes (show the counts and the check), or stop after 20 turns`
+  `/goal src/data/ loads data/processed/skippd_subset.npz, labels every image from the clear-sky index (k >= 0.80 clear, 0.40 to 0.80 partly cloudy, below 0.40 overcast; 0.80 decided on 1 Dec), splits train and validation by whole days, a printed check shows that no day is in both, the class counts are printed, results/label_samples.png exists, and pytest tests/test_data.py -q passes (show the counts and the check), or stop after 20 turns`
 - Open label_samples.png and check the classes by eye. Adjust the thresholds if they look wrong.
 
 ## Day 3 (Thu 3 Dec): perceptron (E) and gradient descent (F), about 4 h

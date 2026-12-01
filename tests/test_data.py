@@ -2,6 +2,7 @@
 import numpy as np
 import pytest
 
+from src import config as c
 from src.data import dataset, labels, load
 
 needs_file = pytest.mark.skipif(not load.FILE.exists(), reason="skippd_subset.npz is not here")
@@ -38,7 +39,7 @@ def test_window_reaches_15_days_each_way():
 
 
 def test_label_thresholds_are_inclusive_on_the_right_side():
-    k = np.array([0.0, 0.39, 0.40, 0.84, 0.85, 1.2])
+    k = np.array([0.0, 0.39, 0.40, 0.79, 0.80, 1.2])
     names = [labels.CLASSES[i] for i in labels.label_from_index(k)]
     assert names == ["overcast"] * 2 + ["partly cloudy"] * 2 + ["clear"] * 2
 
@@ -67,6 +68,38 @@ def data():
     return dataset.load_dataset()
 
 
+@pytest.fixture(scope="module")
+def before():
+    """The three parts before the low-sun cut."""
+    return dataset.load_all()
+
+
+def test_low_sun_images_are_dropped_from_every_array():
+    """Clear-sky PV 4.99 is dropped, 5.0 is kept, and all the arrays stay in step."""
+    part = dataset.Part(*(np.arange(4) for _ in dataset.Part._fields[:-1]), np.array([4.99, 5.0, 0.1, 30.0]))
+    kept = dataset.drop_low_sun(part)
+    assert all(array.tolist() == [1, 3] for array in kept[:-1]) and kept.clear_pv.tolist() == [5.0, 30.0]
+
+
+@needs_file
+@pytest.mark.parametrize("name", ["train", "val", "test"])
+def test_no_image_has_a_clear_sky_pv_below_the_cut(data, before, name):
+    """Recompute the clear-sky PV from the raw series; the cut removes low-sun images and no other."""
+    raw = np.load(load.FILE)
+    clear = lambda times: labels.clear_sky_pv(times, raw["trainval_all_times"], raw["trainval_all_pv"])
+    assert (clear(data[name].times) >= 5.0).all()
+    full = clear(before[name].times)
+    assert data[name].times.tolist() == before[name].times[full >= 5.0].tolist()
+    assert (full < 5.0).any()
+
+
+@needs_file
+def test_sky_factors_are_the_mean_k_of_each_training_class(data):
+    train = data["train"]
+    for i, name in enumerate(labels.CLASSES):
+        assert c.SKY_FACTOR[name] == round(float(train.k[train.labels == i].mean()), 2)
+
+
 @needs_file
 def test_real_split_shares_no_day(data):
     train, val, test = (set(data[part].times.astype("datetime64[D]")) for part in ("train", "val", "test"))
@@ -75,9 +108,9 @@ def test_real_split_shares_no_day(data):
 
 
 @needs_file
-def test_real_shapes_and_labels(data):
-    assert sum(len(data[p].labels) for p in ("train", "val")) == 19650
-    assert len(data["test"].labels) == 14003
+def test_real_shapes_and_labels(data, before):
+    assert sum(len(before[p].labels) for p in ("train", "val")) == 19650
+    assert len(before["test"].labels) == 14003
     for part in data.values():
         assert part.images.shape == (len(part.labels), 64, 64, 3) and part.images.dtype == np.uint8
         assert np.isfinite(part.k).all() and (part.k >= 0).all()
@@ -102,10 +135,10 @@ def test_indices_come_from_the_full_trainval_series_in_5_minute_slots(data, name
 
 
 @needs_file
-def test_test_images_are_rgb_and_the_index_is_not_clipped(data):
+def test_test_images_are_rgb_and_the_index_is_not_clipped(data, before):
     raw = np.load(load.FILE)["test_images"]
     for i in range(0, 14003, 2000):
-        assert (data["test"].images[i] == raw[i][..., ::-1]).all()
+        assert (before["test"].images[i] == raw[i][..., ::-1]).all()
     assert (data["test"].k > 1).any()
 
 

@@ -44,11 +44,14 @@ HEATER_HOURS = 2
 
 # ---- solar -------------------------------------------------------------------
 PV_KWP = 5                 # roof size, as in data/pvgis/
-# assumption: the sky label scales the clear-day output (one value inside each label's
-# clear-sky-index band: clear >= 0.85, partly cloudy 0.4 to 0.85, overcast < 0.4)
-SKY_FACTOR = {"clear": 1.0, "partly cloudy": 0.6, "overcast": 0.25}
+# The sky label scales the clear-day output: each value is the mean clear-sky index k of
+# that class on the training images, printed by python -m src.data.dataset
+# (clear k >= 0.80, partly cloudy 0.40 to 0.80, overcast < 0.40). Dec 2026, SKIPP'D.
+SKY_FACTOR = {"clear": 0.93, "partly cloudy": 0.63, "overcast": 0.24}
 
 # ---- bargaining game (section D) ---------------------------------------------
 GAME_ROUNDS = 4                      # each round: one seller turn, one buyer turn
 GAME_PRICES = list(range(10, 55, 5)) # offers allowed, in cents per kWh (below P_GEN)
-GAME_SPARE_KWH = 6                   # assumption: the A* clear-day plan leaves 6.35 kWh unused
+# assumption, not updated: the A* clear-day plan left 6.35 kWh unused when SKY_FACTOR["clear"]
+# was 1.0; with 0.93 it leaves 4.70 kWh (wasted_kwh in results/planner_comparison.csv)
+GAME_SPARE_KWH = 6
