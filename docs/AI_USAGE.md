@@ -26,3 +26,11 @@ The brief requires acknowledging AI-generated material. Each entry: the date, wh
 - Fresh Claude subagents reviewed each module; Claude fixed the gaps they found. Two wrong claims of Claude's own were corrected (see the report).
 - Claude chose every hyperparameter. Two choices are left for the student in docs/QUESTIONS.md: the low-sun images and the 0.85 threshold.
 - What I checked or changed: (fill in)
+
+## 1 Dec 2026: Claude Code, second run (data decisions, test-day comparison, agent, rebuild)
+- Applied the two label decisions (low-sun cut, clear from 0.80). Claude recommended both in the chat app; the student accepted them by starting the run of docs/RUN_DEC1.md.
+- Wrote src/data/figures.py, src/learning/model_comparison.py, src/agent/, demo.py and their tests, and changed the data step, features.py and run_all.py.
+- Retrained every model with unchanged settings, and rebuilt results/ from an empty folder.
+- Chose the replay's rules (the hour's photo, the real solar at low sun, how a decision is carried out, which day "changes most"): docs/RUN_DEC1_REPORT.md lists them.
+- Wrote docs/RUN_DEC1_REPORT.md, the answers in docs/QUESTIONS.md and the new parts of docs/LEARNING_NOTES.md. A fresh Claude subagent reviewed each milestone; Claude fixed the gaps it found.
+- What I checked or changed: (fill in)
