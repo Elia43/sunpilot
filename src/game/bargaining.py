@@ -1,4 +1,4 @@
-"""Section D: the bargaining game over spare noon solar.
+"""Section D: the bargaining game over spare daytime solar.
 
 MAX (the seller, SunPilot) and MIN (the buyer, the neighbour) take turns. A player
 accepts the other side's standing offer or makes a new one, and must concede: the
@@ -61,7 +61,7 @@ def is_terminal(state):  # is the game over?
 
 
 def spare_kwh(state):  # the energy that is left to sell
-    """Energy left to sell: spare(turn) = spare at noon x (1 - turn / last turn)."""
+    """Energy left to sell: spare(turn) = spare at the start x (1 - turn / last turn)."""
     # KEY: waiting costs energy, because the sun goes down while they argue
     return c.GAME_SPARE_KWH * (1 - state.turn / LAST_TURN)
 

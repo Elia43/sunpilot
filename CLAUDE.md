@@ -3,7 +3,7 @@
 University AI course final project. An agent for a Lebanese home with rooftop solar, a battery, a few hours of EDL (state power) a day and a generator subscription:
 - a CNN reads sky images and labels them clear, partly cloudy or overcast, which scales the solar forecast;
 - a search planner picks each hour's battery use and appliance timing (water pump, heater, washing machine) at the lowest cost;
-- a minimax game bargains over selling spare noon solar to the neighbour.
+- a minimax game bargains over selling spare daytime solar to the neighbour.
 
 The professor will ask the student to explain any line and to change code live. Prefer short, clear code over clever code.
 

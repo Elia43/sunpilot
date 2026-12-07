@@ -26,7 +26,7 @@ def show(state):  # print the state of the game
 
 def play(read=input):  # play one game; read is input() by default
     """Seller = alpha-beta, buyer = the person. Returns the final state."""
-    print(f"SunPilot has {c.GAME_SPARE_KWH} kWh of spare noon solar to sell. You are the buyer.")  # print how much energy the seller has to sell
+    print(f"SunPilot has {c.GAME_SPARE_KWH} kWh of spare daytime solar to sell. You are the buyer.")  # print how much energy the seller has to sell
     print(f"Without a deal you pay the generator {c.P_GEN * 100:.1f} cents per kWh.")  # print the generator price the buyer pays without a deal
     state = START  # start from the opening position
     while not is_terminal(state):  # play until there is a deal or sunset
