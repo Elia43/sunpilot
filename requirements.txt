@@ -1,10 +1,11 @@
-# Installed into the conda environment "sunpilot" (see CLAUDE.md)
-numpy
-pandas
-matplotlib
-h5py
-pytest
+# Installed into the conda environment "sunpilot" (see CLAUDE.md); versions pinned to that environment, Python 3.12.7
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.2
+h5py==3.11.0
+pytest==7.4.4
 # metrics of the CNN only (scikit-learn models are not used anywhere)
-scikit-learn
+scikit-learn==1.5.1
 # the CNN (section H); Keras 3 comes with it. docs/LEARNING_NOTES.md says how it was installed
-tensorflow
+tensorflow==2.19.0
+keras==3.11.3

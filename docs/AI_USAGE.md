@@ -71,3 +71,12 @@ The five "What I checked or changed" lines above were drafted by Claude (chat ap
 - What I checked: I asked for these comments to understand and explain my code, approved a sample of 10 commented lines before the full run, and read the final report: 216 tests passed and no code changed.
 
 The four "What I checked" lines of 1 Dec (slides and report), 1 to 5 Dec and 7 Dec were drafted by Claude (chat app) on 7 Dec 2026 from our conversation; I read them and correct anything that is not accurate.
+
+## 16 Dec 2026: Claude Code, public GitHub release
+- Added a portfolio section to the top of README.md: a one-line pitch, a results table, a demo sample, a diagram of how the agent works with the CNN confusion matrix, the tech stack and the limitations. The text that was already there is kept below it (its title is now "## The course project" and the test time "about 7 minutes"), with a License section at the end. Every number comes from results/, and the demo sample comes from a new run of `python demo.py --no-game`.
+- Added an MIT LICENSE for the code. The SKIPP'D data (CC BY 4.0) stays linked, not copied.
+- Added `~$*` (PowerPoint lock files) to .gitignore, and pinned requirements.txt to the versions installed in the `sunpilot` environment.
+- Checked that skippd_subset.npz and logs/ stay ignored and that no tracked file is over 50 MB, then ran the 216 tests (216 passed). No code or results changed, and Claude did not edit the deliverables.
+- Committed the student's 10 Dec slides (deliverables/SunPilot_slides.pptx, the version presented) with this release.
+- Created the public GitHub repository and added its description and topics.
+- What I checked or changed: I asked for this release, had every README number checked against results/ by Claude in the chat app, chose to publish my 10 Dec slides and the working notes, and approved the commit and the push.
