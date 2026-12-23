@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from cnn_helpers import fake_images, fake_parts
+from src.data import load
 from src.vision import cnn, cnn_report as report
 
 
@@ -73,6 +74,7 @@ def test_feature_maps_are_the_first_layer_applied_to_the_image():
 # ---- the saved results ------------------------------------------------------------
 needs_results = pytest.mark.skipif(not (report.METRICS.exists() and cnn.MODEL.exists()),
                                    reason="the CNN has not been trained yet")
+needs_file = pytest.mark.skipif(not load.FILE.exists(), reason="skippd_subset.npz is not here")
 
 
 @needs_results
@@ -85,6 +87,7 @@ def test_saved_metrics_have_the_four_numbers_of_the_brief():
 
 
 @needs_results
+@needs_file
 def test_saved_metrics_match_the_saved_model():
     from src.data.dataset import load_dataset
     test = load_dataset()["test"]

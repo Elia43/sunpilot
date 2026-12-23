@@ -1,5 +1,7 @@
 # SunPilot
 
+[![tests](https://github.com/Elia43/sunpilot/actions/workflows/tests.yml/badge.svg)](https://github.com/Elia43/sunpilot/actions/workflows/tests.yml)
+
 **An AI agent that runs the battery and appliances of a Lebanese solar home from sky photos: a CNN reads the sky, A* plans the day, and alpha-beta bargains with the neighbour.**
 
 ## Results
@@ -57,7 +59,7 @@ How well the CNN reads the sky on the 20 test days:
 - **Python 3.12**
 - **NumPy**: the perceptron, gradient descent and a neural network with backpropagation, all written from scratch (no scikit-learn models, Keras or PyTorch for these)
 - **Keras / TensorFlow 2.19**: the sky-image CNN
-- **pytest**: 216 tests
+- **pytest**: 216 tests. GitHub Actions runs them on every push, except the 18 that need the sky images
 
 ## Limitations
 
@@ -125,7 +127,7 @@ Every price, size and setting is in `src/config.py`, each with its source or mar
 
 | Command | What it does |
 |---|---|
-| `python -m pytest -q` | Runs the 216 tests (about 7 minutes) |
+| `python -m pytest -q` | Runs the 216 tests (about 7 minutes). Without the sky images, 18 of them are skipped |
 | `python run_all.py` | Rebuilds every table and figure in `results/` in 10 steps |
 | `python demo.py` | Replays a sunny and a cloudy test day hour by hour, then lets you play the buyer in the bargaining game |
 | `python demo.py --day 2017-09-20 --no-game` | Replays any one of the 20 test days, without the game |

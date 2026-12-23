@@ -80,3 +80,9 @@ The four "What I checked" lines of 1 Dec (slides and report), 1 to 5 Dec and 7 D
 - Committed the student's 10 Dec slides (deliverables/SunPilot_slides.pptx, the version presented) with this release.
 - Created the public GitHub repository and added its description and topics.
 - What I checked or changed: I asked for this release, had every README number checked against results/ by Claude in the chat app, chose to publish my 10 Dec slides and the working notes, and approved the commit and the push.
+
+## 23 Dec 2026: Claude (chat app), automatic tests on GitHub
+- Added .github/workflows/tests.yml: GitHub Actions installs the packages and runs the tests on every push.
+- On a fresh copy without the sky images, tests/test_cnn_report.py::test_saved_metrics_match_the_saved_model failed because skippd_subset.npz was missing. It is now skipped when that file is missing, like the 17 other tests that need it. With the file, it runs as before.
+- Ran the workflow's steps on a fresh copy: 198 passed, 18 skipped. Added a test badge and this detail to README.md. No code in src/ and no results changed.
+- What I checked or changed: I approved this change before it was published.

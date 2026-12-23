@@ -1,0 +1,30 @@
+# GitHub runs SunPilot's tests by itself every time code is pushed.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # One test checks that the environment is called "sunpilot".
+      - name: Install the packages
+        run: |
+          python -m venv sunpilot
+          sunpilot/bin/pip install -r requirements.txt
+
+      - name: Run the tests
+        run: sunpilot/bin/python -m pytest -q tests
